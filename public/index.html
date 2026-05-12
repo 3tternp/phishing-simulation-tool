@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Simulation Tool</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Consent-based security awareness</p>
+        <h1>Phishing simulation tool</h1>
+        <p class="hero-copy">Build local simulations, preview safe training emails, track opens/clicks/reports, and export a mail-merge CSV for approved internal training workflows.</p>
+      </div>
+      <div class="hero-panel">
+        <strong>Safety boundary</strong>
+        <span>No credential forms, no payment requests, no external SMTP sending, and no sensitive data collection.</span>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid" aria-live="polite"></section>
+
+    <main class="workspace-grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Campaigns</p>
+            <h2>Create simulation</h2>
+          </div>
+        </div>
+
+        <form id="campaignForm" class="form-stack">
+          <label>
+            Campaign name
+            <input name="name" required value="Invoice Review Awareness Drill">
+          </label>
+          <label>
+            Objective
+            <textarea name="objective" rows="2">Measure reporting behavior and train users to inspect unexpected business-process messages.</textarea>
+          </label>
+          <label>
+            Sender
+            <input name="sender" required value="Security Awareness Team <security-awareness@example.test>">
+          </label>
+          <label>
+            Subject
+            <input name="subject" required value="Action requested: awareness training scenario">
+          </label>
+          <label>
+            Message body
+            <textarea name="body" rows="8" required>Hello {{name}},
+
+This is an authorized security awareness exercise for the {{department}} team.
+
+Open the simulated training page here: {{trackingLink}}
+
+If you think this message is suspicious, report it safely here: {{reportLink}}
+
+Security Awareness Team</textarea>
+          </label>
+          <label>
+            Landing page guidance
+            <textarea name="guidance" rows="3">No credentials were requested or collected. Review the signs of a suspicious message, then mark the training complete.</textarea>
+          </label>
+          <button class="primary-button" type="submit">Create campaign</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Audience</p>
+            <h2>Recipients</h2>
+          </div>
+          <select id="campaignSelect" aria-label="Select campaign"></select>
+        </div>
+
+        <form id="recipientForm" class="form-stack">
+          <label>
+            CSV recipients
+            <textarea name="recipients" rows="7" placeholder="Name,email,department&#10;Asha Rai,asha.rai@example.test,Finance" required>Jordan Patel,jordan.patel@example.test,Operations
+Mina Chen,mina.chen@example.test,Legal</textarea>
+          </label>
+          <label class="check-row">
+            <input name="authorized" type="checkbox" required>
+            <span>I confirm these recipients are in an authorized training scope.</span>
+          </label>
+          <button class="secondary-button" type="submit">Add recipients</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Links</th>
+              </tr>
+            </thead>
+            <tbody id="recipientRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel span-2">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Metrics</p>
+            <h2>Campaign report</h2>
+          </div>
+          <div class="button-row">
+            <button class="secondary-button" id="markDeliveredButton" type="button">Mark selected delivered</button>
+            <a class="secondary-button" id="exportLink" href="#">Export CSV</a>
+          </div>
+        </div>
+        <div class="report-grid" id="reportGrid"></div>
+        <div class="event-list" id="eventList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

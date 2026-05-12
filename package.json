@@ -1,0 +1,17 @@
+{
+  "name": "phishing-simulation-tool",
+  "version": "1.0.0",
+  "description": "Consent-based phishing awareness simulator with local-only campaign tracking.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "security-awareness",
+    "phishing-simulation",
+    "training"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,79 @@
+{
+  "campaigns": [
+    {
+      "id": "camp-demo-readiness",
+      "name": "Quarterly Security Readiness",
+      "objective": "Measure whether employees open a simulated message, click through to training, or report the simulation.",
+      "status": "active",
+      "createdAt": "2026-05-12T00:00:00.000Z",
+      "template": {
+        "sender": "Security Awareness Team <security-awareness@example.test>",
+        "subject": "Quarterly security readiness exercise",
+        "preheader": "A sanctioned training exercise is available for review.",
+        "body": "Hello {{name}},\n\nThis is a sanctioned security awareness exercise for the {{department}} team.\n\nReview the simulated training page here: {{trackingLink}}\n\nIf you think this message is suspicious, use this safe reporting link: {{reportLink}}\n\nSecurity Awareness Team"
+      },
+      "landing": {
+        "headline": "This was a phishing simulation.",
+        "guidance": "No credentials were requested or collected. Review the cues below, then mark the training complete."
+      }
+    }
+  ],
+  "recipients": [
+    {
+      "id": "rec-alex-morgan",
+      "campaignId": "camp-demo-readiness",
+      "name": "Alex Morgan",
+      "email": "alex.morgan@example.test",
+      "department": "Finance",
+      "authorized": true,
+      "token": "demo-token-alex"
+    },
+    {
+      "id": "rec-sam-lee",
+      "campaignId": "camp-demo-readiness",
+      "name": "Sam Lee",
+      "email": "sam.lee@example.test",
+      "department": "IT",
+      "authorized": true,
+      "token": "demo-token-sam"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-demo-1",
+      "campaignId": "camp-demo-readiness",
+      "recipientId": "rec-alex-morgan",
+      "type": "delivered",
+      "timestamp": "2026-05-12T00:01:00.000Z",
+      "ipHash": "seed",
+      "userAgent": "seed",
+      "metadata": {
+        "source": "seed"
+      }
+    },
+    {
+      "id": "evt-demo-2",
+      "campaignId": "camp-demo-readiness",
+      "recipientId": "rec-alex-morgan",
+      "type": "open",
+      "timestamp": "2026-05-12T00:02:00.000Z",
+      "ipHash": "seed",
+      "userAgent": "seed",
+      "metadata": {
+        "source": "seed"
+      }
+    },
+    {
+      "id": "evt-demo-3",
+      "campaignId": "camp-demo-readiness",
+      "recipientId": "rec-sam-lee",
+      "type": "reported",
+      "timestamp": "2026-05-12T00:03:00.000Z",
+      "ipHash": "seed",
+      "userAgent": "seed",
+      "metadata": {
+        "source": "seed"
+      }
+    }
+  ]
+}
